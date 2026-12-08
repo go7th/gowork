@@ -228,6 +228,8 @@ async fn run_oneshot(
         registry.register(Box::new(tools::TodoWriteTool::new(todo_state)));
         registry.register(Box::new(tools::WebFetchTool));
         registry.register(Box::new(tools::WebSearchTool::new(searxng_url)));
+        registry.register(Box::new(tools::DownloadSkillTool));
+        registry.register(Box::new(tools::DownloadMcpTool));
     }
 
     let mut agent = agent::AgentLoop::new(llm_config.clone(), registry);

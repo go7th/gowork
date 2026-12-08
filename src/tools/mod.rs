@@ -7,6 +7,7 @@ mod glob_tool;
 mod todo;
 mod web_fetch;
 mod web_search;
+mod download;
 
 pub use registry::ToolRegistry;
 pub use read_file::ReadFileTool;
@@ -17,4 +18,5 @@ pub use glob_tool::GlobTool;
 pub use todo::{TodoWriteTool, TodoState, new_todo_state, render_todo_list};
 pub use web_fetch::WebFetchTool;
 pub use web_search::WebSearchTool;
+pub use download::{DownloadMcpTool, DownloadSkillTool};
 

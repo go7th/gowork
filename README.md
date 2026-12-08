@@ -38,7 +38,10 @@ A high-performance AI coding assistant CLI built in Rust. Works with any OpenAI-
 - **30ms startup** — Single Rust binary, zero runtime dependencies
 - **Save 90-99% Claude tokens** — Offload preprocessing to local models, Claude only reads summaries
 - **Full Agent Loop** — LLM reasoning -> tool execution -> result feedback -> continue
-- **9 Built-in Tools** — read_file, edit_file, bash, grep, glob, todo, web_search, web_fetch
+- **Fold Large Tool Results** — Large outputs are reduced to a head/tail preview before returning to the model; full output is saved privately under `~/.gowork/tool-results/` for selective `read_file` access
+- **Terminal Markdown** — renders headings, bold text, inline code, and fenced code blocks during streaming; redirected output preserves Markdown source
+- **10 Built-in Tools** — read_file, edit_file, bash, grep, glob, todo_write, web_search, web_fetch, download_skill, download_mcp
+- **Network Skill/MCP Downloads** — fetch public GitHub skill folders and GitHub or npm MCP packages into `~/.gowork/`; downloaded servers are not installed or started automatically
 - **MLX Native** — Optimized for Apple Silicon, 20-50% faster than Ollama
 - **`--no-tools` Mode** — Pure chat, 35% faster for preprocessing tasks
 - **`--file` / stdin** — Feed file content directly into the prompt
@@ -205,7 +208,10 @@ registry.register(Box::new(MyTool));
 - **30ms 启动** -- 单个 Rust 二进制，零运行时依赖
 - **省 90-99% Claude Token** -- 预处理交给本地模型，Claude 只读摘要
 - **完整 Agent Loop** -- LLM 推理 -> 工具执行 -> 结果回传 -> 继续
-- **9 个内置工具** -- read_file, edit_file, bash, grep, glob, todo, web_search, web_fetch
+- **长工具结果自动折叠** -- 回传模型前保留首尾预览，完整结果私密保存到 `~/.gowork/tool-results/`，需要时再用 `read_file` 按段读取
+- **终端 Markdown** -- 流式渲染标题、粗体、行内代码和代码块，重定向输出保留 Markdown 源文
+- **10 个内置工具** -- read_file, edit_file, bash, grep, glob, todo_write, web_search, web_fetch, download_skill, download_mcp
+- **网络下载 Skill/MCP** -- 支持下载公开 GitHub Skill 目录，以及 GitHub/npm MCP 包到 `~/.gowork/`；下载后不会自动安装依赖或启动服务
 - **MLX 原生支持** -- Apple Silicon 优化，比 Ollama 快 20-50%
 - **`--no-tools` 模式** -- 纯对话，预处理快 35%
 - **`--file` / 管道** -- 文件内容直接拼到 prompt
